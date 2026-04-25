@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dilidili - 哔哩哔哩风格视频网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #00a1d6;
+            font-size: 24px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            margin-right: 8px;
+        }
+
+        /* 搜索框 */
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 32px;
+            position: relative;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 16px;
+            border: 1px solid #e3e3e3;
+            border-radius: 20px 0 0 20px;
+            background-color: #f4f4f4;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            background-color: #fff;
+            border-color: #00a1d6;
+            box-shadow: 0 0 0 3px rgba(0, 161, 214, 0.1);
+        }
+
+        .search-btn {
+            width: 60px;
+            height: 40px;
+            border: 1px solid #e3e3e3;
+            border-left: none;
+            border-radius: 0 20px 20px 0;
+            background-color: #00a1d6;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background-color: #0094c6;
+        }
+
+        /* 登录注册按钮 */
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+        }
+
+        .btn-login {
+            background-color: #fff;
+            color: #00a1d6;
+            border: 1px solid #00a1d6;
+        }
+
+        .btn-login:hover {
+            background-color: #f0f8ff;
+        }
+
+        .btn-register {
+            background: linear-gradient(90deg, #00a1d6, #00c1d6);
+            color: #fff;
+        }
+
+        .btn-register:hover {
+            background: linear-gradient(90deg, #0094c6, #00b4c6);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 161, 214, 0.3);
+        }
+
+        /* 移动端菜单按钮 */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #00a1d6, #ff6b81);
+            border-radius: 2px;
+            margin-right: 12px;
+        }
+
+        /* 视频推荐区 */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px 16px;
+            margin-bottom: 40px;
+        }
+
+        .video-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-cover {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background-color: #f4f4f4;
+        }
+
+        .video-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover .video-cover img {
+            transform: scale(1.05);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .video-info {
+            padding: 12px;
+        }
+
+        .video-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.5;
+            height: 42px;
+            transition: color 0.3s ease;
+        }
+
+        .video-card:hover .video-title {
+            color: #00a1d6;
+        }
+
+        .up-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .up-name {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .video-card:hover .up-name {
+            color: #666;
+        }
+
+        .up-avatar {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 8px;
+            background-color: #f4f4f4;
+        }
+
+        .video-stats {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: #fff;
+            border-top: 1px solid #e3e3e3;
+            padding: 40px 0 24px;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .footer-link {
+            font-size: 12px;
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #00a1d6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e3e3e3;
+            padding-top: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00a1d6;
+            margin-bottom: 16px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                height: 56px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .search-container {
+                margin: 0 16px;
+            }
+
+            .auth-buttons {
+                gap: 8px;
+            }
+
+            .btn {
+                padding: 6px 16px;
+                font-size: 13px;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .video-info {
+                padding: 8px;
+            }
+
+            .video-title {
+                font-size: 13px;
+                height: 36px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .footer-section {
+                margin-bottom: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-container {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .video-cover {
+                aspect-ratio: 16 / 9;
+            }
+
+            .video-info {
+                padding: 12px;
+            }
+
+            .video-title {
+                font-size: 14px;
+                height: 42px;
+            }
+        }
+
+        /* 加载动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .video-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .video-card:nth-child(1) { animation-delay: 0.05s; }
+        .video-card:nth-child(2) { animation-delay: 0.1s; }
+        .video-card:nth-child(3) { animation-delay: 0.15s; }
+        .video-card:nth-child(4) { animation-delay: 0.2s; }
+        .video-card:nth-child(5) { animation-delay: 0.25s; }
+        .video-card:nth-child(6) { animation-delay: 0.3s; }
+        .video-card:nth-child(7) { animation-delay: 0.35s; }
+        .video-card:nth-child(8) { animation-delay: 0.4s; }
+        .video-card:nth-child(9) { animation-delay: 0.45s; }
+        .video-card:nth-child(10) { animation-delay: 0.5s; }
+        .video-card:nth-child(11) { animation-delay: 0.55s; }
+        .video-card:nth-child(12) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <nav class="nav-container">
+            <!-- Logo -->
+            <a href="#" class="logo">
+                <span class="logo-icon">📺</span>
+                <span>dilidili</span>
+            </a>
+
+            <!-- 搜索框 -->
+            <div class="search-container">
+                <form class="search-form" onsubmit="handleSearch(event)">
+                    <input type="text" class="search-input" placeholder="搜索视频、up主或关键词" id="searchInput">
+                    <button type="submit" class="search-btn">
+                        <span>🔍</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 登录注册按钮 -->
+            <div class="auth-buttons">
+                <button class="btn btn-login" onclick="showLogin()">登录</button>
+                <button class="btn btn-register" onclick="showRegister()">注册</button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 推荐视频区 -->
+        <section>
+            <h2 class="section-title">推荐视频</h2>
+            <div class="video-grid" id="videoGrid">
+                <!-- 视频卡片将通过 JavaScript 动态生成 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">dilidili</div>
+                    <p style="font-size: 12px; color: #999; margin-top: 8px;">
+                        年轻一代的潮流文化娱乐社区
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <div class="footer-title">关于我们</div>
+                    <a href="#" class="footer-link">关于 dilidili</a>
+                    <a href="#" class="footer-link">联系我们</a>
+                    <a href="#" class="footer-link">加入我们</a>
+                    <a href="#" class="footer-link">新闻中心</a>
+                </div>
+
+                <div class="footer-section">
+                    <div class="footer-title">帮助中心</div>
+                    <a href="#" class="footer-link">常见问题</a>
+                    <a href="#" class="footer-link">用户协议</a>
+                    <a href="#" class="footer-link">隐私政策</a>
+                    <a href="#" class="footer-link">社区规范</a>
+                </div>
+
+                <div class="footer-section">
+                    <div class="footer-title">合作交流</div>
+                    <a href="#" class="footer-link">商务合作</a>
+                    <a href="#" class="footer-link">内容合作</a>
+                    <a href="#" class="footer-link">广告投放</a>
+                    <a href="#" class="footer-link">媒体联络</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 dilidili. All Rights Reserved.</p>
+                <p style="margin-top: 8px;">本网站仅供学习参考，非官方网站</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 视频数据
+        const videoData = [
+            {
+                id: 1,
+                title: "【教程】3分钟学会制作炫酷的前端动画效果",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20web%20development%20tutorial%20video%20thumbnail%20with%20colorful%20code%20on%20screen&image_size=landscape_16_9",
+                duration: "03:42",
+                upName: "前端小能手",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20programmer%20avatar%20round%20icon&image_size=square",
+                views: "12.5万",
+                danmaku: "1.2万"
+            },
+            {
+                id: 2,
+                title: "【美食】探店北京最正宗的重庆火锅，辣到怀疑人生！",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=delicious%20spicy%20hotpot%20with%20steam%20rising%20colorful%20ingredients&image_size=landscape_16_9",
+                duration: "12:35",
+                upName: "吃货小王",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20foodie%20avatar%20round%20icon&image_size=square",
+                views: "28.6万",
+                danmaku: "2.8万"
+            },
+            {
+                id: 3,
+                title: "【游戏】原神4.5版本全新角色前瞻分析，强度党必看！",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fantasy%20game%20character%20with%20magic%20effects%20epic%20gaming%20thumbnail&image_size=landscape_16_9",
+                duration: "18:47",
+                upName: "原神攻略组",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20streamer%20avatar%20round%20icon%20cartoon%20style&image_size=square",
+                views: "45.2万",
+                danmaku: "5.6万"
+            },
+            {
+                id: 4,
+                title: "【音乐】超治愈的钢琴曲合集，学习工作必备背景音",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=piano%20keys%20with%20music%20notes%20floating%20warm%20cozy%20atmosphere&image_size=landscape_16_9",
+                duration: "1:02:33",
+                upName: "治愈音乐馆",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20lover%20avatar%20round%20icon%20cartoon%20style&image_size=square",
+                views: "89.4万",
+                danmaku: "8.2万"
+            },
+            {
+                id: 5,
+                title: "【Vlog】日本东京一日游，打卡网红景点和美食",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tokyo%20cityscape%20with%20shibuya%20crossing%20colorful%20neon%20lights%20travel&image_size=landscape_16_9",
+                duration: "15:22",
+                upName: "环球旅行者",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traveler%20avatar%20round%20icon%20cartoon%20style%20with%20camera&image_size=square",
+                views: "32.1万",
+                danmaku: "3.5万"
+            },
+            {
+                id: 6,
+                title: "【科技】2024年最值得购买的5款手机全面评测",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20smartphones%20lined%20up%20sleek%20design%20tech%20review%20thumbnail&image_size=landscape_16_9",
+                duration: "22:18",
+                upName: "科技数码控",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tech%20reviewer%20avatar%20round%20icon%20cartoon%20style&image_size=square",
+                views: "56.8万",
+                danmaku: "6.3万"
+            },
+            {
+                id: 7,
+                title: "【健身】在家就能做的15分钟全身燃脂训练，无器械",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fitness%20workout%20exercise%20at%20home%20energetic%20people%20training&image_size=landscape_16_9",
+                duration: "15:42",
+                upName: "健身教练小李",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fitness%20trainer%20avatar%20round%20icon%20cartoon%20style%20muscular&image_size=square",
+                views: "67.3万",
+                danmaku: "7.1万"
+            },
+            {
+                id: 8,
+                title: "【动漫】2024年1月新番推荐，这几部必看！",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20characters%20colorful%20japanese%20animation%20style%20vibrant&image_size=landscape_16_9",
+                duration: "10:55",
+                upName: "二次元爱好者",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20fan%20avatar%20round%20icon%20cartoon%20style%20cute&image_size=square",
+                views: "42.7万",
+                danmaku: "4.9万"
+            },
+            {
+                id: 9,
+                title: "【编程】Python入门教程，零基础也能学会爬虫",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=python%20programming%20code%20on%20screen%20snake%20logo%20tech%20education&image_size=landscape_16_9",
+                duration: "25:33",
+                upName: "编程入门导师",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=programmer%20avatar%20round%20icon%20cartoon%20style%20glasses&image_size=square",
+                views: "78.9万",
+                danmaku: "9.2万"
+            },
+            {
+                id: 10,
+                title: "【手工】教你用纸折出超可爱的皮卡丘，手残党也能学会",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=origami%20paper%20folding%20cute%20pikachu%20character%20craft%20tutorial&image_size=landscape_16_9",
+                duration: "08:17",
+                upName: "手工达人",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=craftsman%20avatar%20round%20icon%20cartoon%20style%20creative&image_size=square",
+                views: "23.4万",
+                danmaku: "2.1万"
+            },
+            {
+                id: 11,
+                title: "【电影】2024年最值得期待的10部好莱坞大片",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cinema%20movie%20theater%20clapperboard%20film%2 reel%20hollywood%20blockbuster&image_size=landscape_16_9",
+                duration: "14:28",
+                upName: "电影解说君",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=movie%20critic%20avatar%20round%20icon%20cartoon%20style%20camera&image_size=square",
+                views: "54.1万",
+                danmaku: "5.8万"
+            },
+            {
+                id: 12,
+                title: "【护肤】秋冬护肤攻略，告别干燥起皮，养出水光肌",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=skincare%20products%20serum%20moisturizer%20glowing%20skin%20beauty%20routine&image_size=landscape_16_9",
+                duration: "11:45",
+                upName: "美妆博主",
+                upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beauty%20blogger%20avatar%20round%20icon%20cartoon%20style%20makeup&image_size=square",
+                views: "36.7万",
+                danmaku: "3.9万"
+            }
+        ];
+
+        // 渲染视频卡片
+        function renderVideoCards() {
+            const videoGrid = document.getElementById('videoGrid');
+            videoGrid.innerHTML = '';
+
+            videoData.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.innerHTML = `
+                    <div class="video-cover">
+                        <img src="${video.cover}" alt="${video.title}" loading="lazy">
+                        <span class="video-duration">${video.duration}</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">${video.title}</h3>
+                        <div class="up-info">
+                            <div class="up-name">
+                                <img src="${video.upAvatar}" alt="${video.upName}" class="up-avatar" loading="lazy">
+                                <span>${video.upName}</span>
+                            </div>
+                            <div class="video-stats">
+                                ${video.views}观看 · ${video.danmaku}弹幕
+                            </div>
+                        </div>
+                    </div>
+                `;
+                videoCard.addEventListener('click', () => playVideo(video));
+                videoGrid.appendChild(videoCard);
+            });
+        }
+
+        // 搜索功能
+        function handleSearch(event) {
+            event.preventDefault();
+            const searchInput = document.getElementById('searchInput');
+            const searchTerm = searchInput.value.trim().toLowerCase();
+
+            if (searchTerm) {
+                const filteredVideos = videoData.filter(video => 
+                    video.title.toLowerCase().includes(searchTerm) || 
+                    video.upName.toLowerCase().includes(searchTerm)
+                );
+
+                if (filteredVideos.length > 0) {
+                    alert(`搜索到 ${filteredVideos.length} 个与"${searchTerm}"相关的视频！`);
+                } else {
+                    alert(`未找到与"${searchTerm}"相关的视频，请尝试其他关键词。`);
+                }
+            } else {
+                alert('请输入搜索关键词');
+            }
+        }
+
+        // 播放视频
+        function playVideo(video) {
+            alert(`即将播放：${video.title}\nUP主：${video.upName}\n\n（演示功能，实际视频播放需要视频源）`);
+        }
+
+        // 显示登录框
+        function showLogin() {
+            alert('登录功能（演示）：\n\n这是一个演示网站，登录功能尚未实现。\n\n在实际项目中，这里会打开登录弹窗或跳转到登录页面。');
+        }
+
+        // 显示注册框
+        function showRegister() {
+            alert('注册功能（演示）：\n\n这是一个演示网站，注册功能尚未实现。\n\n在实际项目中，这里会打开注册弹窗或跳转到注册页面。');
+        }
+
+        // 切换移动端菜单
+        function toggleMobileMenu() {
+            alert('移动端菜单（演示）：\n\n这是一个演示网站，移动端菜单功能尚未完全实现。\n\n在实际项目中，这里会展开或收起移动端导航菜单。');
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            renderVideoCards();
+
+            // 添加导航栏滚动效果
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.header');
+                if (window.scrollY > 50) {
+                    header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.12)';
+                } else {
+                    header.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.08)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
