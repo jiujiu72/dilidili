@@ -13,15 +13,31 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: #f4f4f4;
+            background-color: #fdf2f8;
             color: #333;
             line-height: 1.5;
         }
 
+        /* 粉白色调配色变量 */
+        :root {
+            --primary-color: #ff6b9d;
+            --primary-dark: #ff4d7f;
+            --primary-light: #ff9ec2;
+            --secondary-color: #ff8fab;
+            --accent-color: #ffb3c1;
+            --background-color: #fdf2f8;
+            --card-background: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-muted: #999999;
+            --border-color: #ffe0eb;
+            --shadow-color: rgba(255, 107, 157, 0.15);
+        }
+
         /* 顶部导航栏 */
         .header {
-            background-color: #fff;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            background-color: var(--card-background);
+            box-shadow: 0 2px 8px var(--shadow-color);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -42,7 +58,7 @@
             display: flex;
             align-items: center;
             text-decoration: none;
-            color: #00a1d6;
+            color: var(--primary-color);
             font-size: 24px;
             font-weight: bold;
             transition: transform 0.3s ease;
@@ -73,27 +89,27 @@
             width: 100%;
             height: 40px;
             padding: 0 16px;
-            border: 1px solid #e3e3e3;
+            border: 1px solid var(--border-color);
             border-radius: 20px 0 0 20px;
-            background-color: #f4f4f4;
+            background-color: var(--background-color);
             font-size: 14px;
             outline: none;
             transition: all 0.3s ease;
         }
 
         .search-input:focus {
-            background-color: #fff;
-            border-color: #00a1d6;
-            box-shadow: 0 0 0 3px rgba(0, 161, 214, 0.1);
+            background-color: var(--card-background);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
         }
 
         .search-btn {
             width: 60px;
             height: 40px;
-            border: 1px solid #e3e3e3;
+            border: 1px solid var(--border-color);
             border-left: none;
             border-radius: 0 20px 20px 0;
-            background-color: #00a1d6;
+            background-color: var(--primary-color);
             color: #fff;
             cursor: pointer;
             display: flex;
@@ -103,7 +119,7 @@
         }
 
         .search-btn:hover {
-            background-color: #0094c6;
+            background-color: var(--primary-dark);
         }
 
         /* 登录注册按钮 */
@@ -125,24 +141,24 @@
         }
 
         .btn-login {
-            background-color: #fff;
-            color: #00a1d6;
-            border: 1px solid #00a1d6;
+            background-color: var(--card-background);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
         }
 
         .btn-login:hover {
-            background-color: #f0f8ff;
+            background-color: var(--background-color);
         }
 
         .btn-register {
-            background: linear-gradient(90deg, #00a1d6, #00c1d6);
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
             color: #fff;
         }
 
         .btn-register:hover {
-            background: linear-gradient(90deg, #0094c6, #00b4c6);
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary-color));
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 161, 214, 0.3);
+            box-shadow: 0 4px 12px var(--shadow-color);
         }
 
         /* 移动端菜单按钮 */
@@ -152,7 +168,125 @@
             border: none;
             font-size: 24px;
             cursor: pointer;
-            color: #333;
+            color: var(--text-primary);
+        }
+
+        /* 轮播图样式 */
+        .carousel-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 40px 24px 24px;
+            color: white;
+        }
+
+        .carousel-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .carousel-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev {
+            left: 16px;
+        }
+
+        .carousel-btn.next {
+            right: 16px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background-color: var(--primary-color);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .carousel-dot:hover {
+            background-color: var(--primary-color);
         }
 
         /* 主内容区 */
@@ -166,7 +300,7 @@
             font-size: 20px;
             font-weight: 600;
             margin-bottom: 20px;
-            color: #333;
+            color: var(--text-primary);
             display: flex;
             align-items: center;
         }
@@ -176,7 +310,7 @@
             display: inline-block;
             width: 4px;
             height: 20px;
-            background: linear-gradient(180deg, #00a1d6, #ff6b81);
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
             border-radius: 2px;
             margin-right: 12px;
         }
@@ -190,24 +324,24 @@
         }
 
         .video-card {
-            background-color: #fff;
+            background-color: var(--card-background);
             border-radius: 8px;
             overflow: hidden;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 1px 3px var(--shadow-color);
         }
 
         .video-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 8px 24px var(--shadow-color);
         }
 
         .video-cover {
             position: relative;
             aspect-ratio: 16 / 9;
             overflow: hidden;
-            background-color: #f4f4f4;
+            background-color: var(--background-color);
         }
 
         .video-cover img {
@@ -239,7 +373,7 @@
         .video-title {
             font-size: 14px;
             font-weight: 500;
-            color: #333;
+            color: var(--text-primary);
             margin-bottom: 8px;
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -251,7 +385,7 @@
         }
 
         .video-card:hover .video-title {
-            color: #00a1d6;
+            color: var(--primary-color);
         }
 
         .up-info {
@@ -262,14 +396,14 @@
 
         .up-name {
             font-size: 12px;
-            color: #999;
+            color: var(--text-muted);
             display: flex;
             align-items: center;
             transition: color 0.3s ease;
         }
 
         .video-card:hover .up-name {
-            color: #666;
+            color: var(--text-secondary);
         }
 
         .up-avatar {
@@ -277,18 +411,477 @@
             height: 20px;
             border-radius: 50%;
             margin-right: 8px;
-            background-color: #f4f4f4;
+            background-color: var(--background-color);
         }
 
         .video-stats {
             font-size: 12px;
-            color: #999;
+            color: var(--text-muted);
+        }
+
+        /* 视频详情页面 */
+        .video-detail-page {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .video-detail-page.active {
+            display: block;
+        }
+
+        .video-container {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+        }
+
+        .video-player-section {
+            background-color: var(--card-background);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px var(--shadow-color);
+        }
+
+        .video-player-wrapper {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-player-wrapper video,
+        .video-player-wrapper .video-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+
+        .video-placeholder-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .video-placeholder-text {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .video-detail-info {
+            padding: 20px;
+        }
+
+        .video-detail-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .video-detail-stats {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .video-detail-stats span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background-color: var(--background-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background-color: var(--border-color);
+            color: var(--primary-color);
+        }
+
+        .action-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .action-btn .icon {
+            font-size: 18px;
+        }
+
+        /* UP主信息 */
+        .up-info-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding: 16px;
+            background-color: var(--background-color);
+            border-radius: 8px;
+        }
+
+        .up-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .up-avatar-large {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .up-detail-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .up-detail-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .up-fans {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .follow-btn {
+            padding: 8px 24px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .follow-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .follow-btn.followed {
+            background-color: var(--text-muted);
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* 右侧推荐视频 */
+        .recommended-section {
+            background-color: var(--card-background);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 12px var(--shadow-color);
+            height: fit-content;
+        }
+
+        .recommended-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .recommended-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .recommended-item {
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .recommended-item:hover {
+            background-color: var(--background-color);
+        }
+
+        .recommended-cover {
+            position: relative;
+            width: 120px;
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .recommended-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recommended-duration {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 10px;
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        .recommended-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .recommended-item-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        .recommended-item:hover .recommended-item-title {
+            color: var(--primary-color);
+        }
+
+        .recommended-item-stats {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* 评论区 */
+        .comments-section {
+            margin-top: 24px;
+            background-color: var(--card-background);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 12px var(--shadow-color);
+        }
+
+        .comments-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comment-input-section {
+            margin-bottom: 24px;
+        }
+
+        .comment-input-wrapper {
+            display: flex;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .comment-input-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .comment-input {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: var(--background-color);
+        }
+
+        .comment-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+            background-color: var(--card-background);
+        }
+
+        .comment-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .comment-submit-btn {
+            padding: 8px 24px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .comment-submit-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .comment-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .comment-item:hover {
+            background-color: var(--background-color);
+        }
+
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .comment-username {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .comment-text {
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .comment-footer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .comment-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .comment-action:hover {
+            color: var(--primary-color);
+        }
+
+        .comment-action .icon {
+            font-size: 16px;
         }
 
         /* 页脚 */
         .footer {
-            background-color: #fff;
-            border-top: 1px solid #e3e3e3;
+            background-color: var(--card-background);
+            border-top: 1px solid var(--border-color);
             padding: 40px 0 24px;
             margin-top: 40px;
         }
@@ -317,34 +910,56 @@
         .footer-title {
             font-size: 14px;
             font-weight: 600;
-            color: #333;
+            color: var(--text-primary);
             margin-bottom: 8px;
         }
 
         .footer-link {
             font-size: 12px;
-            color: #999;
+            color: var(--text-muted);
             text-decoration: none;
             transition: color 0.3s ease;
         }
 
         .footer-link:hover {
-            color: #00a1d6;
+            color: var(--primary-color);
         }
 
         .footer-bottom {
-            border-top: 1px solid #e3e3e3;
+            border-top: 1px solid var(--border-color);
             padding-top: 24px;
             text-align: center;
             font-size: 12px;
-            color: #999;
+            color: var(--text-muted);
         }
 
         .footer-logo {
             font-size: 20px;
             font-weight: bold;
-            color: #00a1d6;
+            color: var(--primary-color);
             margin-bottom: 16px;
+        }
+
+        /* 返回按钮 */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            border: none;
+            background-color: var(--card-background);
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .back-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
         }
 
         /* 响应式设计 */
@@ -352,6 +967,18 @@
             .video-grid {
                 grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
                 gap: 16px;
+            }
+
+            .video-container {
+                grid-template-columns: 1fr;
+            }
+
+            .recommended-section {
+                order: -1;
+            }
+
+            .carousel-slide img {
+                height: 280px;
             }
         }
 
@@ -398,6 +1025,40 @@
             .footer-section {
                 margin-bottom: 16px;
             }
+
+            .carousel-slide img {
+                height: 220px;
+            }
+
+            .carousel-title {
+                font-size: 18px;
+            }
+
+            .carousel-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+
+            .action-btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .up-info-section {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .follow-btn {
+                width: 100%;
+                text-align: center;
+            }
         }
 
         @media (max-width: 480px) {
@@ -425,6 +1086,57 @@
             .video-title {
                 font-size: 14px;
                 height: 42px;
+            }
+
+            .carousel-slide img {
+                height: 180px;
+            }
+
+            .carousel-title {
+                font-size: 16px;
+            }
+
+            .carousel-desc {
+                display: none;
+            }
+
+            .carousel-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .carousel-btn.prev {
+                left: 8px;
+            }
+
+            .carousel-btn.next {
+                right: 8px;
+            }
+
+            .video-detail-title {
+                font-size: 16px;
+            }
+
+            .video-detail-stats {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .recommended-cover {
+                width: 100px;
+            }
+
+            .comment-input-wrapper {
+                flex-direction: column;
+            }
+
+            .comment-actions {
+                flex-direction: column;
+            }
+
+            .comment-submit-btn {
+                width: 100%;
             }
         }
 
@@ -456,6 +1168,15 @@
         .video-card:nth-child(10) { animation-delay: 0.5s; }
         .video-card:nth-child(11) { animation-delay: 0.55s; }
         .video-card:nth-child(12) { animation-delay: 0.6s; }
+
+        /* 隐藏首页和详情页的类 */
+        .home-page {
+            display: block;
+        }
+
+        .home-page.hidden {
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -463,7 +1184,7 @@
     <header class="header">
         <nav class="nav-container">
             <!-- Logo -->
-            <a href="#" class="logo">
+            <a href="#" class="logo" onclick="goHome(event)">
                 <span class="logo-icon">📺</span>
                 <span>dilidili</span>
             </a>
@@ -487,16 +1208,126 @@
         </nav>
     </header>
 
-    <!-- 主内容区 -->
-    <main class="main-content">
-        <!-- 推荐视频区 -->
-        <section>
-            <h2 class="section-title">推荐视频</h2>
-            <div class="video-grid" id="videoGrid">
-                <!-- 视频卡片将通过 JavaScript 动态生成 -->
+    <!-- 首页内容 -->
+    <div class="home-page" id="homePage">
+        <!-- 轮播图区域 -->
+        <section class="carousel-section">
+            <div class="carousel-container" id="carouselContainer">
+                <div class="carousel-wrapper" id="carouselWrapper">
+                    <!-- 轮播图内容将通过 JS 动态生成 -->
+                </div>
+                <button class="carousel-btn prev" onclick="prevSlide()">❮</button>
+                <button class="carousel-btn next" onclick="nextSlide()">❯</button>
+                <div class="carousel-dots" id="carouselDots">
+                    <!-- 指示点将通过 JS 动态生成 -->
+                </div>
             </div>
         </section>
-    </main>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 推荐视频区 -->
+            <section>
+                <h2 class="section-title">推荐视频</h2>
+                <div class="video-grid" id="videoGrid">
+                    <!-- 视频卡片将通过 JavaScript 动态生成 -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 视频详情页面 -->
+    <div class="video-detail-page" id="videoDetailPage">
+        <!-- 返回按钮 -->
+        <button class="back-btn" onclick="goHome()">
+            <span>❮</span>
+            <span>返回首页</span>
+        </button>
+
+        <!-- 视频内容容器 -->
+        <div class="video-container">
+            <!-- 左侧视频播放器 -->
+            <div class="video-player-section">
+                <div class="video-player-wrapper" id="videoPlayerWrapper">
+                    <!-- 视频播放器将通过 JS 动态生成 -->
+                </div>
+
+                <div class="video-detail-info">
+                    <h1 class="video-detail-title" id="videoDetailTitle"></h1>
+                    <div class="video-detail-stats" id="videoDetailStats">
+                        <!-- 统计信息将通过 JS 动态生成 -->
+                    </div>
+
+                    <!-- 互动按钮 -->
+                    <div class="action-buttons">
+                        <button class="action-btn" id="likeBtn" onclick="toggleLike()">
+                            <span class="icon">👍</span>
+                            <span id="likeText">点赞</span>
+                            <span id="likeCount">12.5万</span>
+                        </button>
+                        <button class="action-btn" id="coinBtn" onclick="toggleCoin()">
+                            <span class="icon">🪙</span>
+                            <span id="coinText">投币</span>
+                            <span id="coinCount">8.3万</span>
+                        </button>
+                        <button class="action-btn" id="collectBtn" onclick="toggleCollect()">
+                            <span class="icon">⭐</span>
+                            <span id="collectText">收藏</span>
+                            <span id="collectCount">5.2万</span>
+                        </button>
+                        <button class="action-btn" id="shareBtn">
+                            <span class="icon">🔗</span>
+                            <span>分享</span>
+                        </button>
+                    </div>
+
+                    <!-- UP主信息 -->
+                    <div class="up-info-section">
+                        <div class="up-profile">
+                            <img src="" alt="UP主头像" class="up-avatar-large" id="upAvatarLarge">
+                            <div class="up-detail-info">
+                                <span class="up-detail-name" id="upDetailName"></span>
+                                <span class="up-fans" id="upFans">125万粉丝</span>
+                            </div>
+                        </div>
+                        <button class="follow-btn" id="followBtn" onclick="toggleFollow()">关注</button>
+                    </div>
+                </div>
+
+                <!-- 评论区 -->
+                <div class="comments-section">
+                    <h3 class="comments-title">评论区 (<span id="commentsCount">0</span>)</h3>
+                    
+                    <!-- 发表评论 -->
+                    <div class="comment-input-section">
+                        <div class="comment-input-wrapper">
+                            <div class="user-avatar">游</div>
+                            <div class="comment-input-area">
+                                <textarea class="comment-input" id="commentInput" placeholder="说点什么吧..." oninput="updateSubmitButton()"></textarea>
+                                <div class="comment-actions">
+                                    <span style="font-size: 12px; color: var(--text-muted);" id="charCount">0/200</span>
+                                    <button class="comment-submit-btn" id="submitCommentBtn" onclick="submitComment()" disabled>发表评论</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 评论列表 -->
+                    <div class="comments-list" id="commentsList">
+                        <!-- 评论将通过 JS 动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧推荐视频 -->
+            <div class="recommended-section">
+                <h3 class="recommended-title">相关推荐</h3>
+                <div class="recommended-list" id="recommendedList">
+                    <!-- 推荐视频将通过 JS 动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- 页脚 -->
     <footer class="footer">
@@ -504,7 +1335,7 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <div class="footer-logo">dilidili</div>
-                    <p style="font-size: 12px; color: #999; margin-top: 8px;">
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">
                         年轻一代的潮流文化娱乐社区
                     </p>
                 </div>
@@ -552,7 +1383,11 @@
                 upName: "前端小能手",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20programmer%20avatar%20round%20icon&image_size=square",
                 views: "12.5万",
-                danmaku: "1.2万"
+                danmaku: "1.2万",
+                likes: 125000,
+                coins: 83000,
+                collects: 52000,
+                fans: "125万"
             },
             {
                 id: 2,
@@ -562,7 +1397,11 @@
                 upName: "吃货小王",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20foodie%20avatar%20round%20icon&image_size=square",
                 views: "28.6万",
-                danmaku: "2.8万"
+                danmaku: "2.8万",
+                likes: 286000,
+                coins: 152000,
+                collects: 98000,
+                fans: "89万"
             },
             {
                 id: 3,
@@ -572,7 +1411,11 @@
                 upName: "原神攻略组",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20streamer%20avatar%20round%20icon%20cartoon%20style&image_size=square",
                 views: "45.2万",
-                danmaku: "5.6万"
+                danmaku: "5.6万",
+                likes: 452000,
+                coins: 234000,
+                collects: 187000,
+                fans: "256万"
             },
             {
                 id: 4,
@@ -582,7 +1425,11 @@
                 upName: "治愈音乐馆",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20lover%20avatar%20round%20icon%20cartoon%20style&image_size=square",
                 views: "89.4万",
-                danmaku: "8.2万"
+                danmaku: "8.2万",
+                likes: 894000,
+                coins: 456000,
+                collects: 678000,
+                fans: "312万"
             },
             {
                 id: 5,
@@ -592,7 +1439,11 @@
                 upName: "环球旅行者",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traveler%20avatar%20round%20icon%20cartoon%20style%20with%20camera&image_size=square",
                 views: "32.1万",
-                danmaku: "3.5万"
+                danmaku: "3.5万",
+                likes: 321000,
+                coins: 167000,
+                collects: 123000,
+                fans: "178万"
             },
             {
                 id: 6,
@@ -602,7 +1453,11 @@
                 upName: "科技数码控",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tech%20reviewer%20avatar%20round%20icon%20cartoon%20style&image_size=square",
                 views: "56.8万",
-                danmaku: "6.3万"
+                danmaku: "6.3万",
+                likes: 568000,
+                coins: 289000,
+                collects: 234000,
+                fans: "425万"
             },
             {
                 id: 7,
@@ -612,7 +1467,11 @@
                 upName: "健身教练小李",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fitness%20trainer%20avatar%20round%20icon%20cartoon%20style%20muscular&image_size=square",
                 views: "67.3万",
-                danmaku: "7.1万"
+                danmaku: "7.1万",
+                likes: 673000,
+                coins: 345000,
+                collects: 456000,
+                fans: "289万"
             },
             {
                 id: 8,
@@ -622,7 +1481,11 @@
                 upName: "二次元爱好者",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20fan%20avatar%20round%20icon%20cartoon%20style%20cute&image_size=square",
                 views: "42.7万",
-                danmaku: "4.9万"
+                danmaku: "4.9万",
+                likes: 427000,
+                coins: 213000,
+                collects: 178000,
+                fans: "198万"
             },
             {
                 id: 9,
@@ -632,7 +1495,11 @@
                 upName: "编程入门导师",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=programmer%20avatar%20round%20icon%20cartoon%20style%20glasses&image_size=square",
                 views: "78.9万",
-                danmaku: "9.2万"
+                danmaku: "9.2万",
+                likes: 789000,
+                coins: 412000,
+                collects: 567000,
+                fans: "356万"
             },
             {
                 id: 10,
@@ -642,17 +1509,25 @@
                 upName: "手工达人",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=craftsman%20avatar%20round%20icon%20cartoon%20style%20creative&image_size=square",
                 views: "23.4万",
-                danmaku: "2.1万"
+                danmaku: "2.1万",
+                likes: 234000,
+                coins: 123000,
+                collects: 98000,
+                fans: "145万"
             },
             {
                 id: 11,
                 title: "【电影】2024年最值得期待的10部好莱坞大片",
-                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cinema%20movie%20theater%20clapperboard%20film%2 reel%20hollywood%20blockbuster&image_size=landscape_16_9",
+                cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cinema%20movie%20theater%20clapperboard%20film%20reel%20hollywood%20blockbuster&image_size=landscape_16_9",
                 duration: "14:28",
                 upName: "电影解说君",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=movie%20critic%20avatar%20round%20icon%20cartoon%20style%20camera&image_size=square",
                 views: "54.1万",
-                danmaku: "5.8万"
+                danmaku: "5.8万",
+                likes: 541000,
+                coins: 278000,
+                collects: 234000,
+                fans: "412万"
             },
             {
                 id: 12,
@@ -662,9 +1537,85 @@
                 upName: "美妆博主",
                 upAvatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beauty%20blogger%20avatar%20round%20icon%20cartoon%20style%20makeup&image_size=square",
                 views: "36.7万",
-                danmaku: "3.9万"
+                danmaku: "3.9万",
+                likes: 367000,
+                coins: 189000,
+                collects: 267000,
+                fans: "234万"
             }
         ];
+
+        // 轮播图数据
+        const carouselData = [
+            {
+                id: 1,
+                title: "【限时活动】新人专属福利，登录即送VIP会员",
+                desc: "活动期间新用户注册即可享受7天免费VIP体验，快来参与吧！",
+                image: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=colorful%20promotional%20banner%20with%20pink%20and%20white%20theme%20video%20platform%20promotion&image_size=landscape_16_9",
+                videoId: 1
+            },
+            {
+                id: 2,
+                title: "【热门推荐】2024年度最佳视频合集",
+                desc: "精选全年最受欢迎的视频内容，一次看过瘾！",
+                image: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=video%20collection%20thumbnail%20with%20multiple%20video%20previews%20pink%20color%20theme&image_size=landscape_16_9",
+                videoId: 3
+            },
+            {
+                id: 3,
+                title: "【新番上线】4月新番强势来袭，精彩不容错过",
+                desc: "最新动画番剧同步更新，追番就上dilidili！",
+                image: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20new%20season%20banner%20colorful%20characters%20pink%20and%20white%20theme&image_size=landscape_16_9",
+                videoId: 8
+            },
+            {
+                id: 4,
+                title: "【创作者招募】加入dilidili，分享你的精彩",
+                desc: "成为dilidili创作者，享受专属扶持计划，让更多人看到你的才华！",
+                image: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=creative%20content%20creator%20recruitment%20banner%20pink%20inspiring%20design&image_size=landscape_16_9",
+                videoId: 6
+            }
+        ];
+
+        // 评论数据
+        let commentsData = [
+            {
+                id: 1,
+                username: "快乐小猫咪",
+                avatar: "🐱",
+                time: "2小时前",
+                content: "这个视频太精彩了！UP主讲解得非常详细，我这种零基础的都能看懂。已经投币收藏了，希望UP主能多出一些这样的教程！",
+                likes: 1256,
+                isLiked: false
+            },
+            {
+                id: 2,
+                username: "程序员小王",
+                avatar: "💻",
+                time: "5小时前",
+                content: "感谢UP主的分享！这个方法确实很实用，我已经在项目中用上了。另外想问一下，有没有进阶版的教程呢？期待！",
+                likes: 892,
+                isLiked: false
+            },
+            {
+                id: 3,
+                username: "学习中的小白",
+                avatar: "📚",
+                time: "昨天",
+                content: "终于找到这么详细的教程了，之前看了好多都没看懂。UP主语速适中，步骤清晰，太适合新手了！已关注，会一直支持的~",
+                likes: 2341,
+                isLiked: false
+            }
+        ];
+
+        // 全局状态
+        let currentVideo = null;
+        let isLiked = false;
+        let isCoined = false;
+        let isCollected = false;
+        let isFollowed = false;
+        let currentSlide = 0;
+        let autoPlayInterval = null;
 
         // 渲染视频卡片
         function renderVideoCards() {
@@ -692,9 +1643,398 @@
                         </div>
                     </div>
                 `;
-                videoCard.addEventListener('click', () => playVideo(video));
+                videoCard.addEventListener('click', () => openVideoDetail(video.id));
                 videoGrid.appendChild(videoCard);
             });
+        }
+
+        // 渲染轮播图
+        function renderCarousel() {
+            const carouselWrapper = document.getElementById('carouselWrapper');
+            const carouselDots = document.getElementById('carouselDots');
+            
+            carouselWrapper.innerHTML = '';
+            carouselDots.innerHTML = '';
+
+            carouselData.forEach((item, index) => {
+                // 创建轮播图内容
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide';
+                slide.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}">
+                    <div class="carousel-overlay">
+                        <h3 class="carousel-title">${item.title}</h3>
+                        <p class="carousel-desc">${item.desc}</p>
+                    </div>
+                `;
+                slide.addEventListener('click', () => openVideoDetail(item.videoId));
+                carouselWrapper.appendChild(slide);
+
+                // 创建指示点
+                const dot = document.createElement('div');
+                dot.className = `carousel-dot ${index === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(index));
+                carouselDots.appendChild(dot);
+            });
+
+            // 启动自动播放
+            startAutoPlay();
+        }
+
+        // 轮播图控制
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % carouselData.length;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + carouselData.length) % carouselData.length;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const carouselWrapper = document.getElementById('carouselWrapper');
+            const dots = document.querySelectorAll('.carousel-dot');
+
+            carouselWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function startAutoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+            }
+            autoPlayInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopAutoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+            }
+        }
+
+        // 打开视频详情页
+        function openVideoDetail(videoId) {
+            const video = videoData.find(v => v.id === videoId);
+            if (!video) return;
+
+            currentVideo = video;
+            isLiked = false;
+            isCoined = false;
+            isCollected = false;
+            isFollowed = false;
+
+            // 隐藏首页，显示详情页
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('videoDetailPage').classList.add('active');
+
+            // 渲染视频内容
+            renderVideoContent(video);
+            renderRecommendedVideos(videoId);
+            renderComments();
+
+            // 重置按钮状态
+            resetActionButtons();
+
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+
+            // 停止轮播图自动播放
+            stopAutoPlay();
+        }
+
+        // 返回首页
+        function goHome(event) {
+            if (event) event.preventDefault();
+            
+            document.getElementById('homePage').classList.remove('hidden');
+            document.getElementById('videoDetailPage').classList.remove('active');
+
+            // 重新启动轮播图自动播放
+            startAutoPlay();
+        }
+
+        // 渲染视频内容
+        function renderVideoContent(video) {
+            // 视频播放器
+            const playerWrapper = document.getElementById('videoPlayerWrapper');
+            playerWrapper.innerHTML = `
+                <div class="video-placeholder">
+                    <div class="video-placeholder-icon">🎬</div>
+                    <div class="video-placeholder-text">视频播放区域（演示模式）</div>
+                </div>
+            `;
+
+            // 视频标题
+            document.getElementById('videoDetailTitle').textContent = video.title;
+
+            // 视频统计
+            document.getElementById('videoDetailStats').innerHTML = `
+                <span>👁️ ${video.views}观看</span>
+                <span>💬 ${video.danmaku}弹幕</span>
+                <span>📅 2024-01-15</span>
+            `;
+
+            // UP主信息
+            document.getElementById('upAvatarLarge').src = video.upAvatar;
+            document.getElementById('upDetailName').textContent = video.upName;
+            document.getElementById('upFans').textContent = video.fans + '粉丝';
+
+            // 互动按钮计数
+            document.getElementById('likeCount').textContent = formatNumber(video.likes);
+            document.getElementById('coinCount').textContent = formatNumber(video.coins);
+            document.getElementById('collectCount').textContent = formatNumber(video.collects);
+        }
+
+        // 渲染推荐视频
+        function renderRecommendedVideos(currentVideoId) {
+            const recommendedList = document.getElementById('recommendedList');
+            recommendedList.innerHTML = '';
+
+            // 排除当前视频，随机选择其他视频
+            const otherVideos = videoData.filter(v => v.id !== currentVideoId);
+            const shuffled = otherVideos.sort(() => 0.5 - Math.random()).slice(0, 8);
+
+            shuffled.forEach(video => {
+                const item = document.createElement('div');
+                item.className = 'recommended-item';
+                item.innerHTML = `
+                    <div class="recommended-cover">
+                        <img src="${video.cover}" alt="${video.title}">
+                        <span class="recommended-duration">${video.duration}</span>
+                    </div>
+                    <div class="recommended-info">
+                        <h4 class="recommended-item-title">${video.title}</h4>
+                        <div class="recommended-item-stats">
+                            ${video.upName} · ${video.views}观看
+                        </div>
+                    </div>
+                `;
+                item.addEventListener('click', () => openVideoDetail(video.id));
+                recommendedList.appendChild(item);
+            });
+        }
+
+        // 渲染评论
+        function renderComments() {
+            const commentsList = document.getElementById('commentsList');
+            commentsList.innerHTML = '';
+
+            // 更新评论计数
+            document.getElementById('commentsCount').textContent = commentsData.length;
+
+            commentsData.forEach(comment => {
+                const commentItem = document.createElement('div');
+                commentItem.className = 'comment-item';
+                commentItem.innerHTML = `
+                    <div class="comment-avatar">${comment.avatar}</div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <span class="comment-username">${comment.username}</span>
+                            <span class="comment-time">${comment.time}</span>
+                        </div>
+                        <p class="comment-text">${comment.content}</p>
+                        <div class="comment-footer">
+                            <div class="comment-action" onclick="toggleCommentLike(${comment.id})">
+                                <span class="icon">${comment.isLiked ? '❤️' : '🤍'}</span>
+                                <span>${formatNumber(comment.likes)}</span>
+                            </div>
+                            <div class="comment-action">
+                                <span class="icon">💬</span>
+                                <span>回复</span>
+                            </div>
+                            <div class="comment-action">
+                                <span class="icon">📤</span>
+                                <span>分享</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                commentsList.appendChild(commentItem);
+            });
+        }
+
+        // 格式化数字
+        function formatNumber(num) {
+            if (num >= 10000) {
+                return (num / 10000).toFixed(1) + '万';
+            }
+            return num.toString();
+        }
+
+        // 重置互动按钮状态
+        function resetActionButtons() {
+            isLiked = false;
+            isCoined = false;
+            isCollected = false;
+            isFollowed = false;
+
+            updateActionButton('likeBtn', 'likeText', isLiked, '点赞', '已点赞');
+            updateActionButton('coinBtn', 'coinText', isCoined, '投币', '已投币');
+            updateActionButton('collectBtn', 'collectText', isCollected, '收藏', '已收藏');
+            
+            const followBtn = document.getElementById('followBtn');
+            followBtn.classList.remove('followed');
+            followBtn.textContent = '关注';
+        }
+
+        // 更新单个按钮状态
+        function updateActionButton(btnId, textId, isActive, defaultText, activeText) {
+            const btn = document.getElementById(btnId);
+            const text = document.getElementById(textId);
+            
+            if (isActive) {
+                btn.classList.add('active');
+                text.textContent = activeText;
+            } else {
+                btn.classList.remove('active');
+                text.textContent = defaultText;
+            }
+        }
+
+        // 点赞
+        function toggleLike() {
+            if (!currentVideo) return;
+            
+            isLiked = !isLiked;
+            if (isLiked) {
+                currentVideo.likes++;
+                alert('点赞成功！');
+            } else {
+                currentVideo.likes--;
+            }
+            
+            document.getElementById('likeCount').textContent = formatNumber(currentVideo.likes);
+            updateActionButton('likeBtn', 'likeText', isLiked, '点赞', '已点赞');
+        }
+
+        // 投币
+        function toggleCoin() {
+            if (!currentVideo) return;
+            
+            if (!isCoined) {
+                isCoined = true;
+                currentVideo.coins++;
+                alert('投币成功！感谢您的支持！');
+            } else {
+                alert('您已经投过币了！');
+                return;
+            }
+            
+            document.getElementById('coinCount').textContent = formatNumber(currentVideo.coins);
+            updateActionButton('coinBtn', 'coinText', isCoined, '投币', '已投币');
+        }
+
+        // 收藏
+        function toggleCollect() {
+            if (!currentVideo) return;
+            
+            isCollected = !isCollected;
+            if (isCollected) {
+                currentVideo.collects++;
+                alert('收藏成功！');
+            } else {
+                currentVideo.collects--;
+            }
+            
+            document.getElementById('collectCount').textContent = formatNumber(currentVideo.collects);
+            updateActionButton('collectBtn', 'collectText', isCollected, '收藏', '已收藏');
+        }
+
+        // 关注
+        function toggleFollow() {
+            isFollowed = !isFollowed;
+            const followBtn = document.getElementById('followBtn');
+            
+            if (isFollowed) {
+                followBtn.classList.add('followed');
+                followBtn.textContent = '已关注';
+                alert('关注成功！');
+            } else {
+                followBtn.classList.remove('followed');
+                followBtn.textContent = '关注';
+            }
+        }
+
+        // 更新评论提交按钮状态
+        function updateSubmitButton() {
+            const input = document.getElementById('commentInput');
+            const submitBtn = document.getElementById('submitCommentBtn');
+            const charCount = document.getElementById('charCount');
+            
+            const text = input.value.trim();
+            const len = text.length;
+            
+            charCount.textContent = `${len}/200`;
+            
+            if (len > 0 && len <= 200) {
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.disabled = true;
+            }
+        }
+
+        // 提交评论
+        function submitComment() {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            
+            if (!text) {
+                alert('请输入评论内容！');
+                return;
+            }
+            
+            if (text.length > 200) {
+                alert('评论内容不能超过200字！');
+                return;
+            }
+            
+            // 创建新评论
+            const newComment = {
+                id: commentsData.length + 1,
+                username: '游客用户',
+                avatar: '😊',
+                time: '刚刚',
+                content: text,
+                likes: 0,
+                isLiked: false
+            };
+            
+            // 添加到评论列表开头
+            commentsData.unshift(newComment);
+            
+            // 清空输入框
+            input.value = '';
+            updateSubmitButton();
+            
+            // 重新渲染评论
+            renderComments();
+            
+            alert('评论发表成功！');
+        }
+
+        // 评论点赞
+        function toggleCommentLike(commentId) {
+            const comment = commentsData.find(c => c.id === commentId);
+            if (!comment) return;
+            
+            comment.isLiked = !comment.isLiked;
+            if (comment.isLiked) {
+                comment.likes++;
+            } else {
+                comment.likes--;
+            }
+            
+            renderComments();
         }
 
         // 搜索功能
@@ -719,11 +2059,6 @@
             }
         }
 
-        // 播放视频
-        function playVideo(video) {
-            alert(`即将播放：${video.title}\nUP主：${video.upName}\n\n（演示功能，实际视频播放需要视频源）`);
-        }
-
         // 显示登录框
         function showLogin() {
             alert('登录功能（演示）：\n\n这是一个演示网站，登录功能尚未实现。\n\n在实际项目中，这里会打开登录弹窗或跳转到登录页面。');
@@ -742,16 +2077,24 @@
         // 页面加载完成后初始化
         document.addEventListener('DOMContentLoaded', function() {
             renderVideoCards();
+            renderCarousel();
 
             // 添加导航栏滚动效果
             window.addEventListener('scroll', function() {
                 const header = document.querySelector('.header');
                 if (window.scrollY > 50) {
-                    header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.12)';
+                    header.style.boxShadow = '0 4px 16px var(--shadow-color)';
                 } else {
-                    header.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.08)';
+                    header.style.boxShadow = '0 2px 8px var(--shadow-color)';
                 }
             });
+
+            // 轮播图鼠标悬停暂停
+            const carouselContainer = document.getElementById('carouselContainer');
+            if (carouselContainer) {
+                carouselContainer.addEventListener('mouseenter', stopAutoPlay);
+                carouselContainer.addEventListener('mouseleave', startAutoPlay);
+            }
         });
     </script>
 </body>
